@@ -1,49 +1,141 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Human, Probably.</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main class="captcha-container">
-  <section class="robot-box" id="robot-box">
-    <button class="robot-checkbox" id="robot-checkbox" aria-label="I'm not a robot" aria-pressed="false"></button>
-    <p id="robot-text">I'm not a robot</p>
-    <div class="robot-logo" id="robot-logo" aria-hidden="true">↻</div>
-  </section>
 
-  <section class="challenge-popup" id="challenge-popup" aria-label="Image challenge">
-    <header class="challenge-header">
-      <p>Select all images with</p>
-      <h1 id="challenge-title">BICYCLES</h1>
-    </header>
-    <div class="image-grid" id="image-grid"></div>
-    <div class="challenge-status" id="challenge-status" aria-live="polite"></div>
-    <footer class="challenge-footer">
-      <div class="footer-icons">
-        <button id="refresh-btn" aria-label="Refresh challenge" title="Get a new challenge">↻</button>
-        <button id="audio-btn" aria-label="Play audio instruction" title="Audio instruction">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
-            <path d="M3 9v6h4l5 4V5L7 9H3z"/>
-            <path d="M16 9a5 5 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M18.5 6.5a9 9 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2"/>
-          </svg>
-        </button>
-        <button id="info-btn" aria-label="Information" title="Information">ⓘ</button>
-      </div>
-      <button id="verify-btn">VERIFY</button>
-    </footer>
-  </section>
-</main>
-<div class="info-backdrop" id="info-backdrop" hidden>
-  <section class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-title">
-    <button class="close-info" id="close-info" aria-label="Close information">×</button>
-    <h2 id="info-title">How it works</h2>
-    <p>Select every image that contains the object named above. Click an image again to deselect it, then press VERIFY.</p>
-  </section>
-</div>
-<script src="script.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human, Probably.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="captcha-container">
+
+        <!-- Robot Checkbox -->
+        <section class="robot-box" id="robot-box">
+
+            <button
+                class="robot-checkbox"
+                id="robot-checkbox"
+                aria-label="I'm not a robot"
+                aria-pressed="false">
+            </button>
+
+            <p id="robot-text">I'm not a robot</p>
+
+            <div class="robot-logo" id="robot-logo" aria-hidden="true">
+                ↻
+            </div>
+
+        </section>
+
+        <!-- Image Challenge -->
+        <section
+            class="challenge-popup"
+            id="challenge-popup"
+            aria-label="Image challenge">
+
+            <header class="challenge-header">
+                <p>Select all images with</p>
+                <h1 id="challenge-title">BICYCLES</h1>
+            </header>
+
+            <div class="image-grid" id="image-grid"></div>
+
+            <div
+                class="challenge-status"
+                id="challenge-status"
+                aria-live="polite">
+            </div>
+
+            <!-- Challenge Footer -->
+            <footer class="challenge-footer">
+
+                <div class="footer-icons">
+
+                    <button
+                        id="refresh-btn"
+                        aria-label="Refresh challenge"
+                        title="Get a new challenge">
+                        ↻
+                    </button>
+
+                    <button
+                        id="audio-btn"
+                        aria-label="Play audio instruction"
+                        title="Audio instruction">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="32"
+                            height="32"
+                            fill="currentColor"
+                            aria-hidden="true">
+
+                            <path d="M3 9v6h4l5 4V5L7 9H3z"/>
+                            <path
+                                d="M16 9a5 5 0 0 1 0 6"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"/>
+
+                            <path
+                                d="M18.5 6.5a9 9 0 0 1 0 11"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"/>
+
+                        </svg>
+
+                    </button>
+
+                    <button
+                        id="info-btn"
+                        aria-label="Information"
+                        title="Information">
+                        ⓘ
+                    </button>
+
+                </div>
+
+                <button id="verify-btn">VERIFY</button>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <!-- Information Dialog -->
+    <div class="info-backdrop" id="info-backdrop" hidden>
+
+        <section
+            class="info-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="info-title">
+
+            <button
+                class="close-info"
+                id="close-info"
+                aria-label="Close information">
+                ×
+            </button>
+
+            <h2 id="info-title">How it works</h2>
+
+            <p>
+                Select every image that contains the object named above.
+                Click an image again to deselect it, then press VERIFY.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
