@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Human, Probably.</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="captcha-container">
+
+        <!-- Robot verification box -->
+        <section class="robot-box">
+
+            <div class="robot-checkbox"></div>
+
+            <p>I'm not a robot</p>
+
+            <div class="robot-logo">
+                ↻
+            </div>
+
+        </section>
+
+
+        <!-- Image challenge popup -->
+        <section class="challenge-popup">
+
+            <!-- Blue instruction panel -->
+            <header class="challenge-header">
+
+                <p>Select all images with</p>
+
+                <h1>BICYCLES</h1>
+
+            </header>
+
+
+            <!-- Image selection grid -->
+            <div class="image-grid">
+
+                <div class="tile">01</div>
+                <div class="tile">02</div>
+                <div class="tile">03</div>
+
+                <div class="tile">04</div>
+                <div class="tile">05</div>
+                <div class="tile">06</div>
+
+                <div class="tile">07</div>
+                <div class="tile">08</div>
+                <div class="tile">09</div>
+
+            </div>
+
+
+            <!-- Bottom controls -->
+            <footer class="challenge-footer">
+
+                <div class="footer-icons">
+                    <button aria-label="Refresh">↻</button>
+                    <button aria-label="Audio">◖</button>
+                    <button aria-label="Information">ⓘ</button>
+                </div>
+
+                <button id="verify-btn">VERIFY</button>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
