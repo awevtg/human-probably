@@ -183,6 +183,17 @@ body {
     cursor: pointer;
 }
 
+.footer-icons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-icons button svg {
+    width: 24px;
+    height: 24px;
+}
+
 /* Verify button */
 
 #verify-btn {
