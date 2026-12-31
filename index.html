@@ -1,141 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Human, Probably.</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <main class="captcha-container">
-
-        <!-- Robot Checkbox -->
-        <section class="robot-box" id="robot-box">
-
-            <button
-                class="robot-checkbox"
-                id="robot-checkbox"
-                aria-label="I'm not a robot"
-                aria-pressed="false">
-            </button>
-
-            <p id="robot-text">I'm not a robot</p>
-
-            <div class="robot-logo" id="robot-logo" aria-hidden="true">
-                ↻
-            </div>
-
-        </section>
-
-        <!-- Image Challenge -->
-        <section
-            class="challenge-popup"
-            id="challenge-popup"
-            aria-label="Image challenge">
-
-            <header class="challenge-header">
-                <p>Select all images with</p>
-                <h1 id="challenge-title">BICYCLES</h1>
-            </header>
-
-            <div class="image-grid" id="image-grid"></div>
-
-            <div
-                class="challenge-status"
-                id="challenge-status"
-                aria-live="polite">
-            </div>
-
-            <!-- Challenge Footer -->
-            <footer class="challenge-footer">
-
-                <div class="footer-icons">
-
-                    <button
-                        id="refresh-btn"
-                        aria-label="Refresh challenge"
-                        title="Get a new challenge">
-                        ↻
-                    </button>
-
-                    <button
-                        id="audio-btn"
-                        aria-label="Play audio instruction"
-                        title="Audio instruction">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            width="32"
-                            height="32"
-                            fill="currentColor"
-                            aria-hidden="true">
-
-                            <path d="M3 9v6h4l5 4V5L7 9H3z"/>
-                            <path
-                                d="M16 9a5 5 0 0 1 0 6"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"/>
-
-                            <path
-                                d="M18.5 6.5a9 9 0 0 1 0 11"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"/>
-
-                        </svg>
-
-                    </button>
-
-                    <button
-                        id="info-btn"
-                        aria-label="Information"
-                        title="Information">
-                        ⓘ
-                    </button>
-
+    <main class="page">
+        <div class="captcha-widget">
+            <!-- This is the only thing shown when the page first loads. -->
+            <section class="robot-box" id="robot-box">
+                <button class="robot-checkbox" id="robot-checkbox" type="button"
+                    aria-label="I'm not a robot" aria-pressed="false"></button>
+                <p class="robot-text" id="robot-text">I'm not a robot</p>
+                <div class="robot-brand" aria-label="Human, Probably.">
+                    <button class="brand-symbol" id="brand-refresh" type="button" aria-label="Start again" title="Start again">↻</button>
+                    <span class="brand-name">Human, Probably.</span>
+                    <span class="brand-small">Practice mockup</span>
                 </div>
+            </section>
 
-                <button id="verify-btn">VERIFY</button>
-
-            </footer>
-
-        </section>
-
+            <!-- JavaScript opens this panel after the checkbox is clicked. -->
+            <section class="challenge-popup" id="challenge-popup"
+                aria-label="Image challenge" aria-hidden="true">
+                <header class="challenge-header">
+                    <p>Select all images with</p>
+                    <h1 id="challenge-title">bicycles</h1>
+                    <p class="challenge-hint">Click VERIFY when you have selected them all.</p>
+                </header>
+                <div class="image-grid" id="image-grid"></div>
+                <p class="info-panel" id="info-panel" hidden>Click every tile showing the named object. Click a tile again to deselect it, then press VERIFY.</p>
+                <p class="challenge-status" id="challenge-status" aria-live="polite"></p>
+                <footer class="challenge-footer">
+                    <div class="footer-icons">
+                        <button id="refresh-btn" type="button" aria-label="Get a new challenge" title="Get a new challenge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.5 3.5v5h-5"></path><path d="M19 8.5a8 8 0 1 0 1 3.5"></path>
+                            </svg>
+                        </button>
+                        <button id="audio-btn" type="button" aria-label="Hear the question" title="Hear the question">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+                                <path d="M16 9a5 5 0 0 1 0 6"></path><path d="M18.5 6.5a9 9 0 0 1 0 11"></path>
+                            </svg>
+                        </button>
+                        <button id="info-btn" type="button" aria-label="Information" title="Information" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5h.01"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="verify-button" id="verify-btn" type="button">VERIFY</button>
+                </footer>
+            </section>
+        </div>
     </main>
 
-    <!-- Information Dialog -->
-    <div class="info-backdrop" id="info-backdrop" hidden>
-
-        <section
-            class="info-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="info-title">
-
-            <button
-                class="close-info"
-                id="close-info"
-                aria-label="Close information">
-                ×
-            </button>
-
-            <h2 id="info-title">How it works</h2>
-
-            <p>
-                Select every image that contains the object named above.
-                Click an image again to deselect it, then press VERIFY.
-            </p>
-
-        </section>
-
+    <div class="visit-counter" title="Visits from this browser">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="5" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6" rx="2.2" ry="2.8"/>
+            <ellipse cx="14.7" cy="6" rx="2.2" ry="2.8"/><ellipse cx="19" cy="11" rx="2.2" ry="2.8"/>
+            <path d="M12 11c3 0 6 5 5 8s-3 1-5 1-4 2-5-1 2-8 5-8z"/>
+        </svg>
+        <span id="visit-count" aria-label="Visits from this browser">1</span>
     </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
