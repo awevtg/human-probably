@@ -1,250 +1,71 @@
-
-/* ---------- Reset ---------- */
-
+/* Basic page setup */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
-
-/* ---------- General ---------- */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fff;
+    background: #f7f7f7;
     color: #222;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
 }
 
-button {
-    font: inherit;
+button { font: inherit; }
+
+/* The panel shrinks on short screens so it fits above the checkbox */
+:root { --panel: clamp(300px, calc(100vh - 290px), 400px); }
+
+/* The checkbox has a fixed position, with room above it */
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: calc(var(--panel) + 220px) 16px 24px;
 }
 
-button:focus-visible {
-    outline: 3px solid #174ea6;
-    outline-offset: 3px;
-}
+.captcha-widget { position: relative; width: 304px; }
 
-/* ---------- Main Container ---------- */
-
-.captcha-container {
-    width: 720px;
-    max-width: calc(100% - 24px);
-    margin: 75px auto 30px;
-    position: relative;
-}
-
-/* ---------- Robot Checkbox ---------- */
-
+/* The small checkbox shown at the start */
 .robot-box {
-    width: 568px;
-    max-width: 90%;
-    height: 136px;
-    border: 2px solid #444;
-    border-radius: 10px;
+    width: 100%;
+    min-height: 78px;
     display: flex;
     align-items: center;
-    padding: 32px;
-    position: relative;
-    z-index: 1;
+    gap: 13px;
+    padding: 12px;
     background: #fff;
+    border: 1px solid #d3d3d3;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 .robot-checkbox {
-    width: 43px;
-    height: 43px;
-    border: 2px solid #aaa;
-    border-radius: 8px;
-    flex-shrink: 0;
-    background: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.robot-box p {
-    font-size: 28px;
-    margin-left: 13px;
-    white-space: nowrap;
-}
-
-.robot-logo {
-    margin-left: auto;
-    font-size: 55px;
-    color: #2878c8;
-}
-
-/* ---------- Challenge Popup ---------- */
-
-.challenge-popup {
-    width: 100%;
-    background: #fff;
-    border: 2px solid #333;
-    padding: 20px 16px 22px;
-    position: relative;
-    z-index: 2;
-    margin-top: -32px;
-    margin-left: 6px;
-}
-
-/* ---------- Challenge Header ---------- */
-
-.challenge-header {
-    width: 100%;
-    min-height: 205px;
-    background: #287fcf;
-    border: 2px solid #333;
-    padding: 35px 38px;
-    color: #fff;
-}
-
-.challenge-header p {
-    font-size: 36px;
-    font-weight: 400;
-    margin-bottom: 12px;
-}
-
-.challenge-header h1 {
-    font-size: 64px;
-    font-weight: 400;
-    line-height: 1.1;
-    text-transform: uppercase;
-}
-
-/* ---------- Image Grid ---------- */
-
-.image-grid {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-top: 11px;
-}
-
-.tile {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: 2px solid #333;
-    background: #e5e5e5;
-    cursor: pointer;
-    padding: 0;
-}
-
-.tile img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* ---------- Image Selection ---------- */
-
-.tile.selected {
-    border: 3px solid #4285f4;
-}
-
-.tile.selected::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(66, 133, 244, .32);
-    z-index: 1;
-    pointer-events: none;
-}
-
-.tile .selection-mark {
-    position: absolute;
-    top: 9px;
-    left: 9px;
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    background: #4285f4;
-    border: 2px solid #fff;
-    z-index: 2;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 1;
-    box-shadow: 0 1px 3px #3338;
-    pointer-events: none;
-}
-
-.tile.selected .selection-mark {
-    display: flex;
-}
-
-/* ---------- Challenge Footer ---------- */
-
-.challenge-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 24px;
-    padding: 0 0 0 18px;
-}
-
-.footer-icons {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.footer-icons button {
-    width: 32px;
-    height: 40px;
-    border: 0;
-    background: transparent;
-    font-size: 38px;
-    color: #888;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
-
-.footer-icons button svg {
-    width: 32px;
-    height: 32px;
-}
-
-#verify-btn {
-    width: 180px;
-    height: 76px;
-    background: #287fcf;
-    border: 2px solid #333;
-    color: #fff;
-    font-size: 19px;
+    place-items: center;
+    background: #fff;
+    border: 2px solid #888;
+    border-radius: 2px;
     cursor: pointer;
 }
 
-/* ---------- Status Messages ---------- */
+.robot-text { font-size: 14px; white-space: nowrap; }
 
-.challenge-status {
-    min-height: 0;
-    margin-top: 10px;
-    padding: 0 18px;
-    font-size: 14px;
+.robot-brand {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #666;
 }
 
-.challenge-status:not(:empty) {
-    min-height: 20px;
-}
-
-.challenge-status.error {
-    color: #b3261e;
-}
-
-.challenge-status.success {
-    color: #188038;
-}
-
-/* ---------- Verified State ---------- */
+.brand-symbol { color: #4285f4; font-size: 31px; line-height: 1; }
+.brand-name { font-size: 9px; white-space: nowrap; }
+.robot-box.verified .robot-text { color: #188038; }
 
 .robot-checkbox.verified {
     background: #34a853;
@@ -254,109 +75,227 @@ button:focus-visible {
 .robot-checkbox.verified::after {
     content: "✓";
     color: #fff;
-    font-size: 30px;
+    font-size: 23px;
     font-weight: bold;
 }
 
-.robot-box.verified p {
-    color: #188038;
+/* The challenge opens above the checkbox */
+.challenge-popup {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(100% + 12px);
+    width: min(var(--panel), calc(100vw - 16px));
+    padding: 7px;
+    background: #fff;
+    border: 1px solid #c9c9c9;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
 }
 
-.robot-box.verified .robot-logo {
-    color: #34a853;
+.challenge-popup.open { display: block; }
+
+.challenge-header {
+    min-height: 112px;
+    padding: 20px 22px 16px;
+    background: #1a73e8;
+    color: #fff;
 }
 
-/* ---------- Information Dialog ---------- */
+.challenge-header p:first-child { margin-bottom: 5px; font-size: 17px; }
+.challenge-header h1 {
+    margin-bottom: 7px;
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+.challenge-header .challenge-hint { font-size: 12px; }
 
-.info-backdrop {
-    position: fixed;
+/* Three columns, with three images in each column */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    background: #fff;
+}
+
+.tile {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: #e8e8e8;
+    cursor: pointer;
+}
+
+.tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* JavaScript adds this class when an image is selected */
+.tile.selected::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
     inset: 0;
-    background: rgba(0, 0, 0, .35);
-    z-index: 10;
-    display: flex;
+    background: rgba(66, 133, 244, 0.35);
+    border: 3px solid #4285f4;
+    pointer-events: none;
+}
+
+.selection-mark {
+    position: absolute;
+    z-index: 2;
+    top: 7px;
+    left: 7px;
+    width: 22px;
+    height: 22px;
+    display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #4285f4;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+    pointer-events: none;
 }
 
-.info-backdrop[hidden] {
-    display: none;
+.tile.selected .selection-mark { display: flex; }
+
+.challenge-status { min-height: 0; padding: 0 12px; font-size: 12px; }
+.challenge-status:not(:empty) { min-height: 30px; padding-top: 8px; }
+.challenge-status.error { color: #b3261e; }
+.challenge-status.success { color: #188038; }
+
+/* Challenge controls */
+.challenge-footer {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-top: 1px solid #e5e5e5;
 }
 
-.info-dialog {
-    position: relative;
-    width: min(420px, 100%);
-    background: #fff;
-    border-radius: 4px;
-    padding: 30px;
-    box-shadow: 0 8px 30px #0003;
-    line-height: 1.5;
-}
-
-.info-dialog h2 {
-    margin-bottom: 12px;
-    font-size: 22px;
-    font-weight: 500;
-}
-
-.close-info {
-    position: absolute;
-    right: 12px;
-    top: 8px;
+.footer-icons { display: flex; align-items: center; gap: 12px; }
+.footer-icons button {
+    width: 28px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
     border: 0;
-    background: none;
-    font-size: 28px;
+    background: transparent;
+    color: #777;
     cursor: pointer;
-    color: #666;
 }
 
-/* ---------- Responsive Design ---------- */
-
-@media (max-width: 600px) {
-    .captcha-container {
-        margin-top: 35px;
-    }
-
-    .robot-box {
-        height: 105px;
-        padding: 18px;
-    }
-
-    .robot-box p {
-        font-size: 19px;
-    }
-
-    .robot-logo {
-        font-size: 42px;
-    }
-
-    .challenge-popup {
-        margin-left: 0;
-    }
-
-    .challenge-header {
-        min-height: 155px;
-        padding: 25px;
-    }
-
-    .challenge-header p {
-        font-size: 23px;
-    }
-
-    .challenge-header h1 {
-        font-size: 42px;
-    }
-
-    .footer-icons {
-        gap: 12px;
-    }
-
-    #verify-btn {
-        width: 110px;
-        height: 55px;
-    }
-
-    .challenge-footer {
-        padding-left: 8px;
-    }
+.footer-icons svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
+
+.footer-icons button:hover { color: #222; }
+
+.verify-button {
+    min-width: 92px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 0;
+    background: #1a73e8;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.verify-button:hover { background: #3367b5; }
+
+button:focus-visible { outline: 3px solid #174ea6; outline-offset: 3px; }
+
+
+/* Checkbox states */
+.robot-checkbox.loading {
+    border: 3px solid #d6e4fb;
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.robot-checkbox.verified { background: transparent; border-color: transparent; }
+.robot-checkbox.verified::after {
+    content: "";
+    width: 14px;
+    height: 27px;
+    border: solid #0f9d58;
+    border-width: 0 5px 5px 0;
+    transform: translateY(-3px) rotate(45deg);
+}
+.brand-small { font-size: 8px; }
+
+/* Header, grid and footer */
+.challenge-header { min-height: 110px; padding: 18px 24px; }
+.challenge-header p:first-child { margin: 0; font-size: 16px; }
+.challenge-header h1 { margin: 2px 0 4px; font-size: 28px; font-weight: 700; text-transform: none; }
+.challenge-header .challenge-hint { font-size: 14px; }
+.image-grid { gap: 4px; padding: 7px 0 0; }
+.tile img { transition: opacity 0.3s; }
+.tile.fading img { opacity: 0; }
+.selection-mark::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+.challenge-status, .challenge-status:not(:empty) {
+    height: 26px;
+    min-height: 26px;
+    padding: 5px 0 0;
+    text-align: center;
+    font-size: 13px;
+}
+.challenge-footer { padding: 7px 0 0; min-height: 50px; }
+.footer-icons { gap: 10px; }
+.footer-icons button { width: 36px; height: 36px; }
+.footer-icons svg { width: 26px; height: 26px; }
+.verify-button { min-width: 100px; min-height: 42px; font-size: 14px; border-radius: 2px; }
+.verify-button:disabled { opacity: 0.5; cursor: default; }
+
+/* Audio and information panels */
+.audio-panel { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 14px; }
+.audio-panel[hidden], .image-grid[hidden], .info-panel[hidden] { display: none; }
+.audio-panel input { width: 80%; padding: 10px; font: inherit; border: 1px solid #aaa; }
+.info-panel { position: absolute; z-index: 3; left: 7px; right: 7px; bottom: 62px; padding: 12px; background: #fff; border: 1px solid #ccc; box-shadow: 0 2px 8px #0003; font-size: 13px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .robot-checkbox.loading { animation-duration: 2s; } }
+.robot-box { height: 78px; min-height: 78px; } .brand-symbol { font-size: 28px; } .robot-brand { gap: 1px; }
+
+.visit-counter { position: fixed; right: 12px; bottom: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: #777; }
+.visit-counter svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Position: checkbox near the top left, challenge overlapping its lower part */
+:root { --panel: clamp(260px, calc(100vh - 280px), 386px); }
+.page { justify-content: flex-start; padding: 19px 16px 24px 42px; }
+.challenge-popup { top: 56px; bottom: auto; left: 3px; transform: none; }
+@media (max-width: 460px) {
+    .page { justify-content: center; padding-left: 16px; }
+    .challenge-popup { left: 50%; transform: translateX(-50%); }
+}
+.brand-symbol { border: 0; background: none; padding: 0 6px; cursor: pointer; }
